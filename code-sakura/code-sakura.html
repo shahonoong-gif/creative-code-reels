@@ -274,5 +274,61 @@ function frame(now) {
 requestAnimationFrame(frame);
 window.seek = s => { t = s; };   // jump to a moment, e.g. seek(12)
 </script>
+<div id="ls-music-btn" style="position:fixed;bottom:16px;right:16px;z-index:9999;background:rgba(20,16,28,0.75);backdrop-filter:blur(8px);color:#f9a8d4;border:1px solid rgba(249,168,212,0.35);border-radius:999px;padding:8px 14px;font-family:system-ui,sans-serif;font-size:13px;cursor:pointer;user-select:none;display:flex;align-items:center;gap:6px;">♪ Play Love Story</div>
+<script>
+(function(){
+  const btn = document.getElementById('ls-music-btn');
+  let ctx = null, playing = false, timer = null, step = 0;
+  // Romantic C - G - Am - F progression (Love Story style)
+  const notes = [
+    523.25, 659.25, 783.99, 659.25, // C5 E5 G5 E5
+    392.00, 493.88, 587.33, 493.88, // G4 B4 D5 B4
+    440.00, 523.25, 659.25, 523.25, // A4 C5 E5 C5
+    349.23, 440.00, 523.25, 440.00  // F4 A4 C5 A4
+  ];
+  function playNote(freq) {
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.exponentialRampToValueAtTime(0.08, now + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.1);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 1.15);
+  }
+  function start() {
+    if (playing) return;
+    if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === 'suspended') ctx.resume();
+    playing = true;
+    btn.textContent = '♪ Pause Love Story';
+    playNote(notes[step % notes.length]);
+    step++;
+    timer = setInterval(() => {
+      playNote(notes[step % notes.length]);
+      step++;
+    }, 450);
+  }
+  function stop() {
+    playing = false;
+    clearInterval(timer);
+    btn.textContent = '♪ Play Love Story';
+  }
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    playing ? stop() : start();
+  });
+  const autoStart = () => {
+    if (!playing) start();
+    window.removeEventListener('pointerdown', autoStart);
+  };
+  window.addEventListener('pointerdown', autoStart, { once: true });
+})();
+</script>
 </body>
 </html>
