@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creative Code Reels</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: #0b0d14;
+      color: #f3f4f6;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .container { max-width: 720px; width: 100%; }
+    h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    p { color: #9ca3af; margin-bottom: 2rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+    a.card {
+      display: block;
+      padding: 1.25rem;
+      background: #151926;
+      border: 1px solid #262c3f;
+      border-radius: 12px;
+      color: #f9fafb;
+      text-decoration: none;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    a.card:hover {
+      transform: translateY(-2px);
+      border-color: #ec4899;
+    }
+    .card h2 { font-size: 1.1rem; margin-bottom: 0.35rem; }
+    .card span { font-size: 0.85rem; color: #9ca3af; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Creative Code Reels</h1>
+    <p>Select a project below to open it:</p>
+    <div class="grid">
+      <a class="card" href="./code-sakura/code-sakura.html">
+        <h2>Code Sakura</h2>
+        <span>Interactive cherry blossom reel</span>
+      </a>
+      <a class="card" href="./code-sakura/reel/index.html">
+        <h2>Code Sakura (Reel)</h2>
+        <span>Reel version</span>
+      </a>
+      <a class="card" href="./love-words-flower/love-flower-standalone.html">
+        <h2>Love Words Flower</h2>
+        <span>Standalone typography flower</span>
+      </a>
+      <a class="card" href="./particle-rose-bouquet/rose-bouquet-standalone.html">
+        <h2>Particle Rose Bouquet</h2>
+        <span>Standalone 3D particle bouquet</span>
+      </a>
+    </div>
+  </div>
+</body>
+</html>
